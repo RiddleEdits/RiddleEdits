@@ -1,20 +1,41 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# RiddleEdits
 
-# Run and deploy your AI Studio app
+Portfolio site for RiddleEdits, a video editor for GTA and Roblox YouTube creators.
+React 19, Vite and Tailwind CSS 4. There's no backend.
 
-This contains everything you need to run your app locally.
+## Run it
 
-View your app in AI Studio: https://ai.studio/apps/a73dbc97-3208-4f43-9850-32a70fb4862b
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # production build in dist/
+npm run lint     # type check
+```
 
-## Run Locally
+## Editing content
 
-**Prerequisites:**  Node.js
+Everything the site says lives in **`src/data/content.ts`**:
 
+- `SITE`: email, booking page link (Google Calendar), socials
+- `CREATORS`: channels, subscriber counts, avatars (files in `public/creators/`)
+- `VIDEOS`: every video on the site with its views, length and likes. The homepage stats are calculated from these numbers.
+- `NICHES`: copy and FAQs for the GTA and Roblox pages
+- `TESTIMONIALS`, `CASE_STUDIES`
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+The month-by-month numbers for the Doodle Arkey Plays case study are the `months` field in `CASE_STUDIES`.
+
+## Pages
+
+| Path | Component |
+| --- | --- |
+| `/` | `App.tsx` → `Home` |
+| `/work/gta`, `/work/roblox` | `NichePage` |
+| `/case-studies` (with `#doodle-arkey-plays`, `#miloblox`, `#kwil`) | `CaseStudiesPage` |
+| `/contact` | `ContactPage` |
+
+## Deploying
+
+Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`) at the custom domain:
+https://riddleedits.xyz/
+
+The domain is set in `CNAME` (repo root) and `public/CNAME` (copied into the build). The workflow builds with `BASE_PATH=/` and copies `index.html` to `404.html` so links like `/work/gta` load the app.

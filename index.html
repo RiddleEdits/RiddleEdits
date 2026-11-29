@@ -3,55 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>
-      (function() {
-        try {
-          var _native = window.fetch;
-          var _defaultFetch = _native ? function() {
-            return _native.apply(window, arguments);
-          } : null;
-          var _custom = null;
-          var desc = {
-            get: function() {
-              return _custom || _defaultFetch;
-            },
-            set: function(fn) {
-              _custom = fn;
-            },
-            configurable: true,
-            enumerable: true
-          };
-          try {
-            Object.defineProperty(window, 'fetch', desc);
-          } catch (e1) {}
-          if (typeof Window !== 'undefined' && Window.prototype) {
-            try {
-              Object.defineProperty(Window.prototype, 'fetch', desc);
-            } catch (e2) {}
-          }
-          window.addEventListener('error', function(event) {
-            if (event && event.message && event.message.indexOf('fetch') !== -1 && event.message.indexOf('only a getter') !== -1) {
-              event.preventDefault();
-              event.stopPropagation();
-            }
-          }, true);
-        } catch (e) {}
-      })();
-    </script>
-    <title>RiddleEdits — Video Editor</title>
-    <meta name="description" content="RiddleEdits — Professional video editor portfolio for creators who want to stand out." />
-    <link rel="icon" type="image/png" href="./riddle-avatar.png" />
-    <meta property="og:title" content="RiddleEdits — Video Editor" />
-    <meta property="og:description" content="RiddleEdits — Professional video editor portfolio for creators who want to stand out." />
+    <title>RiddleEdits · Video editor for GTA and Roblox creators</title>
+    <meta name="description" content="Long-form YouTube editing for GTA and Roblox creators. I turn hours of gameplay into 20 minutes nobody skips." />
+    <meta property="og:title" content="RiddleEdits · Video editor for GTA and Roblox creators" />
+    <meta property="og:description" content="Long-form YouTube editing for GTA and Roblox creators. I turn hours of gameplay into 20 minutes nobody skips." />
     <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:url" content="https://riddleedits.xyz/" />
+    <meta property="og:site_name" content="RiddleEdits" />
+    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://riddleedits.xyz/og-logo.jpg" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://i.ytimg.com" />
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-
