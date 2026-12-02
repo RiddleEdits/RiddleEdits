@@ -155,7 +155,7 @@ export const NICHES: Record<
       { q: 'What kind of GTA videos do you edit?', a: 'Long-form challenges, roleplay-style story videos and regular storyline videos, like the ones on this page for Doodle Arkey Plays.' },
       { q: 'How long does a video take?', a: '24 to 48 hours. Harder videos can take up to 72 hours.' },
       { q: 'Can you match my existing style?', a: 'Yes. Send me two or three of your videos that you like and I’ll match the pacing, captions and sound.' },
-      { q: 'How does pricing work?', a: 'It depends on video length and how much raw footage there is. We’ll go through it on a call and I’ll quote you per video. I only take on retainer clients.' }
+      { q: 'How does pricing work?', a: 'It depends on video length and how much raw footage there is. Per video or monthly retainer, I’ll quote you after we talk.' }
     ]
   },
   roblox: {
@@ -169,7 +169,7 @@ export const NICHES: Record<
       { q: 'Which Roblox games have you edited?', a: 'Rivals, Steal a Brainrot and more, for MiloBlox, KTG Gaming, Mia and Kwil. I can edit other games too.' },
       { q: 'How long does a video take?', a: '24 to 48 hours.' },
       { q: 'Can you match my existing style?', a: 'Yes. Send me two or three of your videos that you like and I’ll match the pacing, captions and sound.' },
-      { q: 'How does pricing work?', a: 'It depends on video length and how much raw footage there is. We’ll go through it on a call and I’ll quote you per video. I only take on retainer clients.' }
+      { q: 'How does pricing work?', a: 'It depends on video length and how much raw footage there is. Per video or monthly retainer, I’ll quote you after we talk.' }
     ]
   }
 };
